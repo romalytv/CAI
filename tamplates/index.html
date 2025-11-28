@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Система автоматизованого обліку (CAI)</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <h1>Система автоматизованого обліку (CAI)</h1>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, msg in messages %}
+      <div class="flash {{ category }}">{{ msg }}</div>
+      {% endfor %} {% endif %} {% endwith %}
+
+      <div class="section">
+        <h2>Додавання товару (кодування)</h2>
+
+        <form method="post">
+          <input type="hidden" name="form_type" value="add" />
+
+          <label>Назва:</label>
+          <input type="text" name="name" required />
+
+          <label>Категорія:</label>
+          <input type="text" name="category" />
+
+          <label>Одиниця виміру:</label>
+          <input type="text" name="unit" placeholder="шт, кг, л…" />
+
+          <label>Ціна:</label>
+          <input type="text" name="price" placeholder="150.00" />
+
+          <label>UPC-A код (11 або 12 цифр):</label>
+          <input
+            type="text"
+            name="code"
+            minlength="11"
+            maxlength="12"
+            required
+          />
+
+          <button type="submit" class="btn">
+            Зберегти і згенерувати штрихкод
+          </button>
+        </form>
+      </div>
+
+      <!-- Пошук -->
+      <div class="section">
+        <h2>Пошук товару за кодом (декодування)</h2>
+        <form method="get">
+          <label>UPC-A код:</label>
+          <input
+            type="text"
+            name="search_code"
+            value="{{ search_code or '' }}"
+          />
+          <button class="btn secondary">Знайти</button>
+        </form>
+
+        {% if selected_item %}
+        <div class="selected-box">
+          <strong>Знайдений товар:</strong><br />
+          Назва: {{ selected_item.name }}<br />
+          Категорія: {{ selected_item.category }}<br />
+          Одиниця: {{ selected_item.unit }}<br />
+          Ціна: {{ selected_item.price }}<br />
+          Код: {{ selected_item.code }}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Фільтри -->
+      <div class="section">
+        <h2>Фільтрація бази даних</h2>
+
+        <form method="get">
+          <div class="filters-grid">
+            <div class="field">
+              <label>Назва (частина):</label>
+              <input
+                type="text"
+                name="search_name"
+                value="{{ search_name or '' }}"
+              />
+            </div>
+
+            <div class="field">
+              <label>Категорія:</label>
+              <input
+                type="text"
+                name="filter_category"
+                value="{{ filter_category or '' }}"
+              />
+            </div>
+
+            <div class="field">
+              <label>Мін. ціна:</label>
+              <input
+                type="text"
+                name="min_price"
+                value="{{ min_price or '' }}"
+              />
+            </div>
+
+            <div class="field">
+              <label>Макс. ціна:</label>
+              <input
+                type="text"
+                name="max_price"
+                value="{{ max_price or '' }}"
+              />
+            </div>
+          </div>
+
+          {% if search_code %}
+          <input type="hidden" name="search_code" value="{{ search_code }}" />
+          {% endif %}
+
+          <button class="btn secondary" style="margin-top: 12px">
+            Застосувати фільтри
+          </button>
+        </form>
+      </div>
+
+      <!-- Таблиця -->
+      <div class="section">
+        <h2>База даних товарів</h2>
+
+        {% if items %}
+        <table>
+          <thead>
+            <tr>
+              <th>Назва</th>
+              <th>Категорія</th>
+              <th>Одиниця</th>
+              <th>Ціна</th>
+              <th>Код</th>
+              <th>Штрихкод</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+            <tr
+              class="{% if highlight_code and item.code == highlight_code %}highlight{% endif %}"
+            >
+              <td>{{ item.name }}</td>
+              <td>{{ item.category }}</td>
+              <td>{{ item.unit }}</td>
+              <td>{{ item.price }}</td>
+              <td>{{ item.code }}</td>
+              <td class="barcode-cell">
+                <img
+                  src="{{ url_for('static', filename='barcodes/' ~ item.barcode_file) }}"
+                  height="60"
+                />
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p>База порожня.</p>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

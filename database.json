@@ -1,0 +1,42 @@
+[
+    {
+        "name": "Піцца",
+        "category": "Їжа",
+        "unit": "шт",
+        "price": 150.0,
+        "code": "123123123123",
+        "barcode_file": "upc_123123123123.svg"
+    },
+    {
+        "name": "Пиріжок",
+        "category": "Їжа",
+        "unit": "шт",
+        "price": 70.0,
+        "code": "345345345345",
+        "barcode_file": "upc_345345345345.svg"
+    },
+    {
+        "name": "Салат",
+        "category": "Їжа",
+        "unit": "шт",
+        "price": 200.0,
+        "code": "567567567567",
+        "barcode_file": "upc_567567567567.svg"
+    },
+    {
+        "name": "ручка",
+        "category": "канцтовар",
+        "unit": "шт",
+        "price": 100.0,
+        "code": "321321321321",
+        "barcode_file": "upc_321321321321.svg"
+    },
+    {
+        "name": "Молоиок",
+        "category": "будівельна",
+        "unit": "шт",
+        "price": 400.0,
+        "code": "482950137645",
+        "barcode_file": "upc_482950137645.svg"
+    }
+]
